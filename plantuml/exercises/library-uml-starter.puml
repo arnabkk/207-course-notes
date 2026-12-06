@@ -31,15 +31,15 @@ interface Borrowable {
   + getLoanPeriodDays() : int
 }
 
-class Book extends Item implements Borrowable {
+class Book  {
   + getLoanPeriodDays() : int
 }
 
-class DVD extends Item implements Borrowable {
+class DVD  {
   + getLoanPeriodDays() : int
 }
 
-class ReferenceItem extends Item {
+class ReferenceItem  {
 }
 
 abstract class User {
@@ -47,13 +47,13 @@ abstract class User {
   + getName() : String
 }
 
-class Member extends User {
+class Member {
   - memberNumber : String
   - lateFee : double
   + placeHold(item : Item) : Hold
 }
 
-class Librarian extends User {
+class Librarian {
   - employeeId : String
   + addItem(catalogue : Catalogue, item : Item) : void
   + waiveLateFee(member : Member) : void
@@ -75,5 +75,13 @@ Hold "*" --> "1" Member : placed by
 Hold "*" --> "1" Item : on
 Librarian ..> Catalogue : adds items to
 Librarian ..> Member : waives fee for
+
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+User <|-- Member
+User <|-- Librarian
+Borrowable <|.. Book
+Borrowable <|.. DVD
 
 @enduml
